@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id             Int        @id @default(autoincrement())
+  nombre         String
+  email          String     @unique
+  password       String
+  fechaRegistro  DateTime   @default(now())
+  documentos     Documento[]
+  progresos      Progreso[]
+}
+
+model Documento {
+  id           Int         @id @default(autoincrement())
+  nombre       String
+  tipo         String
+  fechaCarga   DateTime    @default(now())
+  publico      Boolean     @default(true)
+  usuarioId    Int
+  usuario      Usuario     @relation(fields: [usuarioId], references: [id])
+  flashcards   Flashcard[]
+}
+
+model Flashcard {
+  id            Int        @id @default(autoincrement())
+  pregunta      String
+  respuesta     String
+  tema          String?
+  fechaCreacion DateTime   @default(now())
+  documentoId   Int
+  documento     Documento  @relation(fields: [documentoId], references: [id])
+  progresos     Progreso[]
+}
+
+model Progreso {
+  id          Int       @id @default(autoincrement())
+  usuarioId   Int
+  flashcardId Int
+  intentos    Int       @default(0)
+  aciertos    Int       @default(0)
+  usuario     Usuario   @relation(fields: [usuarioId], references: [id])
+  flashcard   Flashcard @relation(fields: [flashcardId], references: [id])
+  @@unique([usuarioId, flashcardId], name: "progress_user_flashcard")
+}

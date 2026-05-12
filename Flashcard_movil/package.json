@@ -1,0 +1,15 @@
+{
+  "name": "flashcards-workspace",
+  "private": true,
+  "scripts": {
+    "compose:up": "docker compose up -d",
+    "compose:build": "docker compose up -d --build",
+    "compose:down": "docker compose down",
+    "compose:restart": "docker compose down && docker compose up -d",
+    "compose:logs": "docker compose logs -f backend frontend db",
+    "compose:seed": "docker compose exec backend npx prisma db seed",
+    "mobile:dev": "cd mobile && npm run dev",
+    "mobile:build": "cd mobile && npm run build",
+    "mobile:sync": "cd mobile && npm run capacitor:sync"
+  }
+}
